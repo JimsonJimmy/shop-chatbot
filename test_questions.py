@@ -11,6 +11,8 @@ questions = [
 ]
 
 for q in questions:
+    answer, sources = ask(q)
     print("Q:", q)
-    print("A:", ask(q))
+    print("A:", answer)
+    print("Sources:", ", ".join(sources))
     print("-" * 60)

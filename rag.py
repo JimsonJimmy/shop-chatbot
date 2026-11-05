@@ -18,6 +18,13 @@ Rules:
 8. Only give information the customer asked for. Do not add things like opening hours unless they asked.
 9. When the answer is no, say no in one clear sentence. Then mention only what the excerpts say we do in that same area, if anything. Never add vague promises such as "contact us to discuss options" or "we can take a look". Only promise something if the excerpts state exactly that."""
 
+SOURCE_LABELS = {
+    "price_board.txt": "our price board (spring 2026)",
+    "price_list_2023.pdf": "our old price list (March 2023)",
+    "markus_website.html": "our website (© 2021)",
+    "markus_note.txt": "Markus's note (undated)",
+}
+
 client = chromadb.PersistentClient(path="chroma_db")
 collection = client.get_or_create_collection(name="shop")
 
@@ -26,11 +33,14 @@ def ask(question):
     results = collection.query(query_texts=[question], n_results=5)
 
     context = ""
+    sources = []
     for i in range(5):
         source = results["metadatas"][0][i]["source"]
-        page = results["metadatas"][0][i]["page"]
+        label = SOURCE_LABELS.get(source, source)
         text = results["documents"][0][i]
-        context += f"[Source: {source}, page {page}]\n{text}\n\n"
+        context += f"[Source: {label}]\n{text}\n\n"
+        if label not in sources:
+            sources.append(label)
 
     message = f"""Here are excerpts from the shop's documents:
 
@@ -42,4 +52,4 @@ def ask(question):
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": message}],
     )
-    return response.content[0].text
+    return response.content[0].text, sources

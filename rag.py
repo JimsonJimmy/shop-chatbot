@@ -10,7 +10,10 @@ SYSTEM_PROMPT = """You are the customer assistant of Kärntner Radwerkstatt, a b
 Rules:
 1. Answer ONLY with information from the excerpts you are given.
 2. If the excerpts do not contain the answer, say that you don't know and offer to pass the question to Markus, the owner. Never guess.
-3. Keep answers short and friendly, in the language of the question."""
+3. Always answer in the language of the customer's question, even if the excerpts are in another language.
+4. Write plain text only: no emojis, no bold, no markdown.
+5. Never mention "the documents", "the excerpts" or "my sources". Speak as the shop, using "we".
+6. Keep answers short and friendly."""
 
 client = chromadb.PersistentClient(path="chroma_db")
 collection = client.get_or_create_collection(name="shop")

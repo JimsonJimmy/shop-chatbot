@@ -1,0 +1,26 @@
+----------
+Q: When are you open on Saturday?
+A: We're open on Saturday by appointment. Please give us a call on 0463 / 555 01 23 to arrange a time that works for you.
+------------------------------------------------------------
+Q: Do you sell helmets?
+A: I don't know if we sell helmets. I don't have that information available right now. Would you like me to pass your question to Markus, our owner? You can also call us directly on 0463 / 555 01 23 during our opening hours - we're open Monday to Friday from 8:00 to 12:00 and 14:00 to 17:00, and Saturday from 9:00 to 12:00.
+------------------------------------------------------------
+Q: Can I store my bike over the winter, and what does it cost?
+A: Yes, we offer winter storage from November to March. The cost is 40 EUR for the whole winter season.
+
+If you'd like to book, just give us a call on 0463 / 555 01 23 or send an email to info@radwerkstatt-gruber.example.
+------------------------------------------------------------
+Q: Do you repair Bafang e-bikes?
+A: I'm not sure about Bafang e-bikes specifically. We repair e-bikes with Bosch or Shimano systems, but for other e-bike systems like Bafang, we'd need to look at your bike first. Please give us a call on 0463 / 555 01 23 or send us a message, and we can let you know if we can help.
+------------------------------------------------------------
+Q: How much is a basic service?
+A: A basic service costs 69 euros. Keep in mind that the final price depends on the condition of your bike, so it could vary a bit. If you'd like to book one, just give us a call at 0463 / 555 01 23.
+------------------------------------------------------------
+Q: Do you repair e-bike batteries?
+A: No, we do not repair e-bike batteries. However, if you have an error code on your e-bike, please come in and we can take a look at it with you.
+
+If you have other questions about your e-bike, feel free to call us at 0463 / 555 01 23.
+------------------------------------------------------------
+Q: Do you sell pizza?
+A: No, we don't sell pizza. We're a bike workshop. We sell bikes (city bikes, trekking bikes, some e-bikes, and kids bikes) and offer repair and maintenance services. Is there anything bike-related we can help you with?
+--------------------------------------------------

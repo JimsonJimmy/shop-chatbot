@@ -1,0 +1,42 @@
+Q: How much is a basic service?
+A: A basic service costs 69 euros. Keep in mind that this is a starting price - the final price depends on what we find when we look at your bike.
+
+USED: 1, 3
+Sources: our price board (spring 2026), our old price list (March 2023), Markus's note (undated)
+------------------------------------------------------------
+Q: Do you repair e-bike batteries?
+A: No, we do not repair e-bike batteries. If you have an issue with your battery, please come in and we can take a look at the error code with you.
+
+USED: 1
+Sources: Markus's note (undated), our price board (spring 2026), our website (© 2021), our old price list (March 2023)
+------------------------------------------------------------
+Q: Do you sell pizza?
+A: No, we don't sell pizza. We're a bike workshop. We sell new city bikes, trekking bikes, some e-bikes, and kids bikes.
+
+USED: 2
+Sources: our price board (spring 2026), Markus's note (undated), our old price list (March 2023)
+------------------------------------------------------------
+Q: When are you open on Saturday?
+A: The information about our Saturday opening hours differs between our sources. One says we're open 9:00 to 12:00, another says 8:00 to 12:00, and an older price list from March 2023 says by appointment. I'd recommend calling us on 0463 / 555 01 23 to confirm the current Saturday hours.
+
+USED: 1, 3, 5
+Sources: our website (© 2021), Markus's note (undated), our old price list (March 2023)
+------------------------------------------------------------
+Q: Do you sell helmets?
+A: I don't know if we sell helmets. I can tell you that we sell new city bikes, trekking bikes and kids bikes, but I don't have information about helmets specifically. Would you like me to pass this question to Markus, our owner? You can also call us directly at 0463 / 555 01 23.
+
+USED: none
+Sources: our price board (spring 2026), our old price list (March 2023), our website (© 2021)
+------------------------------------------------------------
+Q: Can I store my bike over the winter, and what does it cost?
+A: Yes, we offer winter storage from November to March. The cost is 45 EUR for the whole winter.
+
+USED: 5
+Sources: Markus's note (undated), our old price list (March 2023), our website (© 2021), our price board (spring 2026)
+------------------------------------------------------------
+Q: Do you repair Bafang e-bikes?
+A: We repair e-bikes with Bosch or Shimano systems. For other e-bike systems like Bafang, we have to look at the bike first. Please come in or call us on 0463 / 555 01 23 and we can tell you if we can help.
+
+USED: 1, 2
+Sources: Markus's note (undated), our website (© 2021), our price board (spring 2026)
+------------------------------------------------------------

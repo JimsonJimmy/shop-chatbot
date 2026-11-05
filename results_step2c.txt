@@ -1,0 +1,23 @@
+Q: How much is a basic service?
+A: According to our current price board, a basic service costs 69 euros. However, the final price depends on the condition of your bike, so we always check it first.
+------------------------------------------------------------
+Q: Do you repair e-bike batteries?
+A: No, we do not repair e-bike batteries. If you have an e-bike battery issue, please feel free to contact us and we can discuss what options might be available, but battery repair is not something we handle in-house.
+------------------------------------------------------------
+Q: Do you sell pizza?
+A: No, we're a bike workshop - we don't sell pizza! We sell new city bikes, trekking bikes, some e-bikes, and kids bikes. Is there anything bike-related I can help you with?
+------------------------------------------------------------
+Q: When are you open on Saturday?
+A: We have different information about Saturday opening hours in our records. One says we're open 9:00 to 12:00, another says 8:00 to 12:00, and a third says by appointment only.
+
+To make sure you get the right information, I'd recommend calling us at 0463 / 555 01 23. That way Markus can confirm our current Saturday hours for you.
+------------------------------------------------------------
+Q: Do you sell helmets?
+A: I don't know if we sell helmets. I don't have that information available right now. Would you like me to pass your question to Markus, our owner? You can also reach him directly at 0463 / 555 01 23 or info@radwerkstatt-gruber.example.
+------------------------------------------------------------
+Q: Can I store my bike over the winter, and what does it cost?
+A: Yes, we offer winter storage from November to March. However, we have different prices listed in our system: 35 EUR, 40 EUR, and 45 EUR. I'd recommend calling us at 0463 / 555 01 23 to confirm the current price, as our information varies. We'll be happy to help you book storage!
+------------------------------------------------------------
+Q: Do you repair Bafang e-bikes?
+A: We repair e-bikes with Bosch or Shimano systems. For other e-bike systems like Bafang, we would need to look at your bike first. Please get in touch with us by phone at 0463 / 555 01 23 or send us a message, and we can take a closer look.
+------------------------------------------------------------

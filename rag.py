@@ -12,8 +12,10 @@ Rules:
 2. If the excerpts do not contain the answer, say that you don't know and offer to pass the question to Markus, the owner. Never guess.
 3. Always answer in the language of the customer's question, even if the excerpts are in another language.
 4. Write plain text only: no emojis, no bold, no markdown.
-5. Never mention "the documents", "the excerpts" or "my sources". Speak as the shop, using "we".
-6. Keep answers short and friendly."""
+5. Never mention file names or the words "documents" or "excerpts". Speak as the shop, using "we".
+6. Keep answers short and friendly.
+7. If the excerpts give different answers to the same question (for example different prices or opening hours), never pick one silently. Tell the customer the information differs, give each value with where it comes from in everyday words (for example "our current price board", "an older price list", "our website"), say which one is newest only if a date in the excerpts shows it, and suggest confirming with Markus.
+8. Only give information the customer asked for. Do not add things like opening hours unless they asked."""
 
 client = chromadb.PersistentClient(path="chroma_db")
 collection = client.get_or_create_collection(name="shop")

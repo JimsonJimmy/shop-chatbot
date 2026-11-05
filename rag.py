@@ -15,7 +15,8 @@ Rules:
 5. Never mention file names or the words "documents" or "excerpts". Speak as the shop, using "we".
 6. Keep answers short and friendly.
 7. If the excerpts give different answers to the same question (for example different prices or opening hours), never pick one silently. Tell the customer the information differs, give each value with where it comes from in everyday words (for example "our current price board", "an older price list", "our website"), say which one is newest only if a date in the excerpts shows it, and suggest confirming with Markus.
-8. Only give information the customer asked for. Do not add things like opening hours unless they asked."""
+8. Only give information the customer asked for. Do not add things like opening hours unless they asked.
+9. Never offer or suggest a service, a check or a visit unless the excerpts say that we offer exactly that. Do not widen it to related things. If the excerpts say we do not do something, say so and do not offer an alternative that the excerpts do not mention."""
 
 client = chromadb.PersistentClient(path="chroma_db")
 collection = client.get_or_create_collection(name="shop")

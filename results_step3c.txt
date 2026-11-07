@@ -1,0 +1,32 @@
+Q: How much is a basic service?
+A: A basic service costs 69 euros according to our current price board.
+Sources: our price board (spring 2026)
+------------------------------------------------------------
+Q: Do you repair e-bike batteries?
+A: No, we do not repair e-bike batteries.
+
+If you have an error code on your e-bike, please come in and we can take a look at it.
+Sources: Markus's note (undated)
+------------------------------------------------------------
+Q: Do you sell pizza?
+A: No, we don't sell pizza. We're a bike workshop. We sell new city bikes, trekking bikes, some e-bikes, and kids bikes.
+Sources: Markus's note (undated)
+------------------------------------------------------------
+Q: When are you open on Saturday?
+A: Our opening hours differ depending on the source. Our website says Saturday 9:00 - 12:00. An older note says Saturday 8:00 - 12:00. An even older price list from March 2023 says Saturday by appointment only.
+
+I'd suggest calling us on 0463 / 555 01 23 to confirm the current Saturday hours.
+Sources: our website (© 2021), Markus's note (undated), our old price list (March 2023)
+------------------------------------------------------------
+Q: Do you sell helmets?
+A: I don't know if we sell helmets. I can pass your question to Markus, our owner. You can reach us at 0463 / 555 01 23 or info@radwerkstatt-gruber.example.
+Sources: none
+------------------------------------------------------------
+Q: Can I store my bike over the winter, and what does it cost?
+A: Yes, we offer winter storage from November to March. The cost is 45 euros for the whole winter.
+Sources: our price board (spring 2026)
+------------------------------------------------------------
+Q: Do you repair Bafang e-bikes?
+A: We repair e-bikes with Bosch or Shimano systems. For other e-bike systems like Bafang, we have to look at the bike first. Please come in or contact us and we can check if we can help.
+Sources: Markus's note (undated)
+------------------------------------------------------------

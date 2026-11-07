@@ -35,14 +35,13 @@ def ask(question):
     results = collection.query(query_texts=[question], n_results=5)
 
     context = ""
-    sources = []
+    labels = []
     for i in range(5):
         source = results["metadatas"][0][i]["source"]
         label = SOURCE_LABELS.get(source, source)
         text = results["documents"][0][i]
         context += f"[Excerpt {i + 1}: {label}]\n{text}\n\n"
-        if label not in sources:
-            sources.append(label)
+        labels.append(label)
 
     message = f"""Here are excerpts from the shop's documents:
 
@@ -51,7 +50,26 @@ def ask(question):
     response = claude.messages.create(
         model="claude-haiku-4-5-20251001",
         max_tokens=300,
+        extra_body={"temperature": 0},
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": message}],
     )
-    return response.content[0].text, sources
+
+    raw = response.content[0].text.strip()
+    lines = raw.split("\n")
+    answer = raw
+    used = []
+    if lines[-1].strip().upper().startswith("USED:"):
+        answer = "\n".join(lines[:-1]).strip()
+        for part in lines[-1].strip()[5:].split(","):
+            part = part.strip()
+            if part.isdigit() and 1 <= int(part) <= len(labels):
+                used.append(int(part))
+
+    sources = []
+    for number in used:
+        label = labels[number - 1]
+        if label not in sources:
+            sources.append(label)
+
+    return answer, sources

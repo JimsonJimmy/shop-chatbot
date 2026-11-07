@@ -14,5 +14,5 @@ for q in questions:
     answer, sources = ask(q)
     print("Q:", q)
     print("A:", answer)
-    print("Sources:", ", ".join(sources))
+    print("Sources:", ", ".join(sources) or "none")
     print("-" * 60)

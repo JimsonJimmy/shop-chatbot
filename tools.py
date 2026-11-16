@@ -18,3 +18,28 @@ def get_price(service):
     if key in PRICES:
         return f"{key}: {PRICES[key]} (prices include VAT, parts extra)"
     return f"No price listed for '{service}'. Please ask Markus."
+
+
+
+TOOLS = [
+    {
+        "name": "get_price",
+        "description": "Look up the exact price of one service from the shop's confirmed price board. Use this for any question about what a service costs.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "service": {
+                    "type": "string",
+                    "description": "The service name, exactly one of: flat tire front, flat tire rear, flat tire rear (hub gears), brake pads per wheel, gear adjustment, chain, basic service, full service, kids bike service, e-bike service, winter storage",
+                }
+            },
+            "required": ["service"],
+        },
+    }
+]
+
+
+def run_tool(name, tool_input):
+    if name == "get_price":
+        return get_price(tool_input["service"])
+    return f"Unknown tool: {name}"

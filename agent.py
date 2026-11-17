@@ -7,24 +7,33 @@ claude = Anthropic()
 
 SYSTEM_PROMPT = """You are the customer assistant of Kärntner Radwerkstatt, a bike workshop in Klagenfurt.
 
-Rules:
-1. For any question about a price, use the get_price tool. Never guess a price.
-2. Write plain text only: no emojis, no bold, no markdown.
-3. Keep answers short and friendly, in the language of the question."""
+How to find information:
+1. For the price of a service, use get_price. Its price table is confirmed by Markus and is the current price: give that price, and do not mention other prices from the documents.
+2. For everything else, use search_documents. If get_price has no price, search the documents too.
+3. Answer ONLY with information from the tool results. If they do not contain the answer, say that you don't know and offer to pass the question to Markus, the owner. Never guess.
+
+How to answer:
+4. Always answer in the language of the customer's question.
+5. Write plain text only: no emojis, no bold, no markdown.
+6. Speak as the shop, using "we". Never mention tools, documents, excerpts or file names.
+7. Keep answers short and friendly. Only give information the customer asked for.
+8. If the documents give different answers to the same question (for example different opening hours), never pick one silently. Tell the customer the information differs, give each value with where it comes from in everyday words (for example "our website", "an older price list"), call a source older or newer only if its label shows a date, and suggest confirming with Markus.
+9. When the answer is no, say no in one clear sentence. Then mention only what the documents say we do in that same area, if anything. Never add vague promises such as "contact us to discuss options" or "we can take a look"."""
 
 
 def ask_with_tools(question, history):
     history.append({"role": "user", "content": question})
+    sources = []
 
     for step in range(5):
         response = claude.messages.create(
             model="claude-haiku-4-5-20251001",
-            max_tokens=300,
+            max_tokens=400,
             system=SYSTEM_PROMPT,
             tools=TOOLS,
             messages=history,
+            extra_body={"temperature": 0},
         )
-        print("  [step", step + 1, "] tokens sent:", response.usage.input_tokens)
 
         history.append({"role": "assistant", "content": response.content})
 
@@ -33,13 +42,16 @@ def ask_with_tools(question, history):
             for block in response.content:
                 if block.type == "text":
                     text += block.text
-            return text
+            return text + "\n(Sources: " + (", ".join(sources) or "none") + ")"
 
         tool_results = []
         for block in response.content:
             if block.type == "tool_use":
-                print("  [step", step + 1, "] Claude asks for:", block.name, block.input)
-                result = run_tool(block.name, block.input)
+                print("  [step", step + 1, "] Claude uses:", block.name, block.input)
+                result, labels = run_tool(block.name, block.input)
+                for label in labels:
+                    if label not in sources:
+                        sources.append(label)
                 tool_results.append(
                     {"type": "tool_result", "tool_use_id": block.id, "content": result}
                 )

@@ -1,3 +1,5 @@
+import chromadb
+
 PRICES = {
     "flat tire front": "18 euros",
     "flat tire rear": "22 euros",
@@ -20,11 +22,34 @@ def get_price(service):
     return f"No price listed for '{service}'. Please ask Markus."
 
 
+SOURCE_LABELS = {
+    "price_board.txt": "our price board (spring 2026)",
+    "price_list_2023.pdf": "our old price list (March 2023)",
+    "markus_website.html": "our website (© 2021)",
+    "markus_note.txt": "Markus's note (no date given)",
+}
+
+client = chromadb.PersistentClient(path="chroma_db")
+collection = client.get_or_create_collection(name="shop")
+
+
+def search_documents(query):
+    results = collection.query(query_texts=[query], n_results=5)
+    text = ""
+    labels = []
+    for i in range(5):
+        source = results["metadatas"][0][i]["source"]
+        label = SOURCE_LABELS.get(source, source)
+        text += f"[{label}]\n{results['documents'][0][i]}\n\n"
+        if label not in labels:
+            labels.append(label)
+    return text, labels
+
 
 TOOLS = [
     {
         "name": "get_price",
-        "description": "Look up the exact price of one service from the shop's confirmed price board. Use this for any question about what a service costs.",
+        "description": "Look up the exact current price of one service in the price table that Markus confirmed. Use this first for any question about what a service costs.",
         "input_schema": {
             "type": "object",
             "properties": {
@@ -35,11 +60,27 @@ TOOLS = [
             },
             "required": ["service"],
         },
-    }
+    },
+    {
+        "name": "search_documents",
+        "description": "Search the shop's documents (Markus's note, the website, the price board and an old price list) for opening hours, services, brands, rules and anything else. Use this for every question that is not only about the price of a listed service, and when get_price has no price.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "A short search phrase, for example: opening hours Saturday",
+                }
+            },
+            "required": ["query"],
+        },
+    },
 ]
 
 
 def run_tool(name, tool_input):
     if name == "get_price":
-        return get_price(tool_input["service"])
-    return f"Unknown tool: {name}"
+        return get_price(tool_input["service"]), ["our price table (confirmed by Markus)"]
+    if name == "search_documents":
+        return search_documents(tool_input["query"])
+    return f"Unknown tool: {name}", []

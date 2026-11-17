@@ -14,7 +14,7 @@ Rules:
 4. Write plain text only: no emojis, no bold, no markdown.
 5. Never mention file names or the words "documents" or "excerpts". Speak as the shop, using "we".
 6. Keep answers short and friendly.
-7. If the excerpts give different answers to the same question (for example different prices or opening hours), never pick one silently. Tell the customer the information differs, give each value with where it comes from in everyday words (for example "our current price board", "an older price list", "our website"), say which one is newest only if a date in the excerpts shows it, and suggest confirming with Markus.
+7. If the excerpts give different answers to the same question (for example different prices or opening hours), never pick one silently. Tell the customer the information differs and give each value with where it comes from in everyday words (for example "our current price board", "an older price list", "our website"). This applies even when one source is clearly the newest: mention the others in one short sentence. Call a source older or newer only if its label shows a date; a label without a date says nothing about its age. Suggest confirming with Markus.
 8. Only give information the customer asked for. Do not add things like opening hours unless they asked.
 9. When the answer is no, say no in one clear sentence. Then mention only what the excerpts say we do in that same area, if anything. Never add vague promises such as "contact us to discuss options" or "we can take a look". Only promise something if the excerpts state exactly that.
 10. After your answer, add one new last line in exactly this form: USED: followed by the numbers of the excerpts you used, separated by commas, for example USED: 1, 3. If your answer does not come from any excerpt, for example when you say you don't know, write USED: none."""
@@ -24,7 +24,7 @@ SOURCE_LABELS = {
     "price_board.txt": "our price board (spring 2026)",
     "price_list_2023.pdf": "our old price list (March 2023)",
     "markus_website.html": "our website (© 2021)",
-    "markus_note.txt": "Markus's note (undated)",
+    "markus_note.txt": "Markus's note (no date given)",
 }
 
 client = chromadb.PersistentClient(path="chroma_db")

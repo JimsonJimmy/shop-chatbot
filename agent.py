@@ -33,6 +33,7 @@ def ask_with_tools(question, history):
             tools=TOOLS,
             messages=history,
             extra_body={"temperature": 0},
+            tool_choice={"type": "any"} if step == 0 else {"type": "auto"},
         )
 
         history.append({"role": "assistant", "content": response.content})

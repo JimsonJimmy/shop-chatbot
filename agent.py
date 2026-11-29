@@ -1,9 +1,12 @@
+import anthropic
 from dotenv import load_dotenv
 from anthropic import Anthropic
 from tools import TOOLS, run_tool
 
 load_dotenv()
-claude = Anthropic()
+claude = Anthropic(max_retries=3)
+
+MAX_QUESTION_LENGTH = 1000
 
 SYSTEM_PROMPT = """You are the customer assistant of Kärntner Radwerkstatt, a bike workshop in Klagenfurt.
 
@@ -22,19 +25,30 @@ How to answer:
 
 
 def ask_with_tools(question, history):
+    # Safety 1: refuse very long messages (cost and abuse)
+    if len(question) > MAX_QUESTION_LENGTH:
+        return f"Sorry, that message is too long. Please keep it under {MAX_QUESTION_LENGTH} characters."
+
+    start = len(history)
     history.append({"role": "user", "content": question})
     sources = []
 
-    for step in range(5):
-        response = claude.messages.create(
-            model="claude-haiku-4-5-20251001",
-            max_tokens=400,
-            system=SYSTEM_PROMPT,
-            tools=TOOLS,
-            messages=history,
-            extra_body={"temperature": 0},
-            tool_choice={"type": "any"} if step == 0 else {"type": "auto"},
-        )
+    for step in range(5):  # Safety 2: at most 5 rounds
+        # Safety 3: if Claude can't be reached, give a friendly message, not a crash
+        try:
+            response = claude.messages.create(
+                model="claude-haiku-4-5-20251001",
+                max_tokens=400,
+                system=SYSTEM_PROMPT,
+                tools=TOOLS,
+                messages=history,
+                extra_body={"temperature": 0},
+                tool_choice={"type": "any"} if step == 0 else {"type": "auto"},
+            )
+        except anthropic.APIError as error:
+            print("  [error] could not reach Claude:", error)
+            del history[start:]
+            return "Sorry, I can't answer right now. Please try again in a minute, or call us on 0463 / 555 01 23."
 
         history.append({"role": "assistant", "content": response.content})
 
@@ -49,12 +63,18 @@ def ask_with_tools(question, history):
         for block in response.content:
             if block.type == "tool_use":
                 print("  [step", step + 1, "] Claude uses:", block.name, block.input)
-                result, labels = run_tool(block.name, block.input)
+                # Safety 4: a broken tool call must not crash the bot
+                try:
+                    result, labels = run_tool(block.name, block.input)
+                    failed = False
+                except Exception as error:
+                    print("  [error] tool failed:", repr(error))
+                    result, labels, failed = f"The tool failed: {error!r}", [], True
                 for label in labels:
                     if label not in sources:
                         sources.append(label)
                 tool_results.append(
-                    {"type": "tool_result", "tool_use_id": block.id, "content": result}
+                    {"type": "tool_result", "tool_use_id": block.id, "content": result, "is_error": failed}
                 )
 
         history.append({"role": "user", "content": tool_results})

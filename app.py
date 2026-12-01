@@ -2,7 +2,12 @@ import streamlit as st
 from agent import ask_with_tools
 
 st.title("Kärntner Radwerkstatt")
-st.caption("You are chatting with an AI assistant. It answers from the shop's documents and price list. For anything important, please confirm with Markus.")
+st.info(
+    "You are chatting with an AI assistant, not a person. "
+    "It answers from the shop's documents and price list and can make mistakes, "
+    "so please confirm anything important with Markus. "
+    "Please don't type personal details such as your address or bank data."
+)
 
 if "history" not in st.session_state:
     st.session_state.history = []
@@ -24,8 +29,3 @@ if question:
         st.write(answer)
     st.session_state.chat.append(("user", question))
     st.session_state.chat.append(("assistant", answer))
-
-
-if "history" not in st.session_state:
-    st.session_state.history = []
-    st.session_state.chat = []

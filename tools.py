@@ -18,9 +18,12 @@ PRICES = {
 def get_price(service):
     key = service.lower().strip()
     if key in PRICES:
-        return f"{key}: {PRICES[key]} (prices include VAT, parts extra)"
+        if key == "winter storage":
+            note = "price includes VAT"
+        else:
+            note = "prices include VAT, parts extra"
+        return f"{key}: {PRICES[key]} ({note})"
     return f"No price listed for '{service}'. Please ask Markus."
-
 
 SOURCE_LABELS = {
     "price_board.txt": "our price board (spring 2026)",

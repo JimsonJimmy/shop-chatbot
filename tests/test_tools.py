@@ -56,3 +56,7 @@ def test_search_returns_text_and_known_labels():
     assert len(labels) >= 1
     for label in labels:
         assert label in SOURCE_LABELS.values()
+
+
+def test_winter_storage_has_no_parts_note():
+    assert "parts" not in get_price("winter storage")

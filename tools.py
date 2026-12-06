@@ -32,21 +32,35 @@ SOURCE_LABELS = {
     "markus_note.txt": "Markus's note (no date given)",
 }
 
+PRICE_TABLE_LABEL = "our price table (confirmed by Markus)"
+
 client = chromadb.PersistentClient(path="chroma_db")
 collection = client.get_or_create_collection(name="shop")
 
 
+def search_result(label, text):
+    # One piece of tool output that Claude can cite. When the answer uses it,
+    # the API adds a citation whose "source" is this label.
+    return {
+        "type": "search_result",
+        "source": label,
+        "title": label,
+        "content": [{"type": "text", "text": text}],
+        "citations": {"enabled": True},
+    }
+
+
 def search_documents(query):
     results = collection.query(query_texts=[query], n_results=5)
-    text = ""
+    blocks = []
     labels = []
     for i in range(5):
         source = results["metadatas"][0][i]["source"]
         label = SOURCE_LABELS.get(source, source)
-        text += f"[{label}]\n{results['documents'][0][i]}\n\n"
+        blocks.append(search_result(label, results["documents"][0][i]))
         if label not in labels:
             labels.append(label)
-    return text, labels
+    return blocks, labels
 
 
 TOOLS = [
@@ -83,7 +97,8 @@ TOOLS = [
 
 def run_tool(name, tool_input):
     if name == "get_price":
-        return get_price(tool_input["service"]), ["our price table (confirmed by Markus)"]
+        price = get_price(tool_input["service"])
+        return [search_result(PRICE_TABLE_LABEL, price)], [PRICE_TABLE_LABEL]
     if name == "search_documents":
         return search_documents(tool_input["query"])
     return f"Unknown tool: {name}", []

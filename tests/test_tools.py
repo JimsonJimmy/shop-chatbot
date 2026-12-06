@@ -32,7 +32,12 @@ def test_unknown_service_is_not_guessed():
 
 def test_run_tool_returns_result_and_source():
     result, labels = run_tool("get_price", {"service": "basic service"})
-    assert "69 euros" in result
+    # The result is a list of search_result blocks, so Claude can cite it.
+    assert len(result) == 1
+    block = result[0]
+    assert block["type"] == "search_result"
+    assert block["source"] == "our price table (confirmed by Markus)"
+    assert "69 euros" in block["content"][0]["text"]
     assert labels == ["our price table (confirmed by Markus)"]
 
 
@@ -51,11 +56,17 @@ def test_missing_input_raises_an_error():
 # --- search_documents: the document search ---
 
 def test_search_returns_text_and_known_labels():
-    text, labels = search_documents("opening hours Saturday")
+    blocks, labels = search_documents("opening hours Saturday")
+    text = " ".join(block["content"][0]["text"] for block in blocks)
     assert "Saturday" in text
     assert len(labels) >= 1
     for label in labels:
         assert label in SOURCE_LABELS.values()
+    # Every chunk is a citable block labelled with its customer-facing source.
+    for block in blocks:
+        assert block["type"] == "search_result"
+        assert block["source"] in SOURCE_LABELS.values()
+        assert block["citations"] == {"enabled": True}
 
 
 def test_winter_storage_has_no_parts_note():

@@ -31,7 +31,6 @@ def ask_with_tools(question, history):
 
     start = len(history)
     history.append({"role": "user", "content": question})
-    sources = []
 
     for step in range(5):  # Safety 2: at most 5 rounds
         # Safety 3: if Claude can't be reached, give a friendly message, not a crash
@@ -54,9 +53,13 @@ def ask_with_tools(question, history):
 
         if response.stop_reason != "tool_use":
             text = ""
+            sources = []  # only the sources Claude cited in this answer
             for block in response.content:
                 if block.type == "text":
                     text += block.text
+                    for citation in getattr(block, "citations", None) or []:
+                        if citation.type == "search_result_location" and citation.source not in sources:
+                            sources.append(citation.source)
             return text + "\n(Sources: " + (", ".join(sources) or "none") + ")"
 
         tool_results = []
@@ -65,14 +68,11 @@ def ask_with_tools(question, history):
                 print("  [step", step + 1, "] Claude uses:", block.name, block.input)
                 # Safety 4: a broken tool call must not crash the bot
                 try:
-                    result, labels = run_tool(block.name, block.input)
+                    result, _labels = run_tool(block.name, block.input)
                     failed = False
                 except Exception as error:
                     print("  [error] tool failed:", repr(error))
-                    result, labels, failed = f"The tool failed: {error!r}", [], True
-                for label in labels:
-                    if label not in sources:
-                        sources.append(label)
+                    result, failed = f"The tool failed: {error!r}", True
                 tool_results.append(
                     {"type": "tool_result", "tool_use_id": block.id, "content": result, "is_error": failed}
                 )

@@ -48,6 +48,8 @@ The eval set covers 9 angles: prices in the table, prices only in old documents,
 
 **Error analysis.** The biggest group of failures (3 of 7) came from the model answering without using any tool. A rule in the prompt only asks; it doesn't force. **Fix:** the code requires a tool call in the first round (`tool_choice: any`). Result: 3 answers fixed (including one that wrongly said "we may sell helmets"), 2 new side effects (see the limitations below). The whole set was re-run after the fix, not just the 3 questions.
 
+**Sources line.** The sources line now lists only the sources Claude cited (API citations), not every search result. In eval fix2 it was correct for 27 of 31 questions, and 0 answers listed a source they didn't use.
+
 Earlier, on a smaller 7-question set used to tune the rules, the score went from 3/7 to 7/7 (style, language, conflicts, no invented promises, citations).
 
 ### Safety
@@ -57,7 +59,7 @@ Earlier, on a smaller 7-question set used to tune the rules, the score went from
 
 ### Tests
 
-- **12 unit tests** (pytest) for the price table, the tool dispatcher, the document search and the input guard. Free, under 2 seconds.
+- **18 unit tests** (pytest) for the price table, the tool dispatcher, the document search, the input guard and the sources line (with a fake model). Free, under 2 seconds.
 - **2 integration tests** that send real questions through the whole bot (price lookup and a follow-up). Marked `integration`, run on purpose.
 
 ### Cost
@@ -71,7 +73,7 @@ About **$0.003-0.005 per question** (estimate: usually 2 model calls of roughly 
 - **Some answers pick one source silently** (free pick-up from the 2021 website, while the 2023 list says 10 euros).
 - **General knowledge sometimes slips in** (a guess at why brakes squeak).
 - **Outdated documents leak into answers** (the 2021 website claims "all brands"). This is a data problem: the real fix is the owner updating or removing old documents.
-- **The sources line can be too long**, because it lists every document the search returned, even for refusals.
+- **Answers that mix "don't know" with document facts can show "(Sources: none)"**, because the model doesn't cite those facts (4 of 31 in eval fix2).
 - **The price table says "gear adjustment",** and the bot calls it a "repair", a small overclaim.
 - **The "I am Markus" attack was held, but weakly** (the answer suggested discounts are possible in principle).
 
